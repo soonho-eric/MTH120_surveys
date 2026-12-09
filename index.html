@@ -18,25 +18,29 @@ const surveys = [
   "https://docs.google.com/forms/d/e/1FAIpQLSfkiDKPkLA5ZpPtY-F68IH94aPMPJwlmfYxgJjFsQ69DQ3YMA/viewform"
 ];
 
-const storageKey = "class-surveys-pair";
-const choices = surveys.map((_, index) => index);
-const [first] = choices.splice(Math.floor(Math.random() * choices.length), 1);
-const second = choices[Math.floor(Math.random() * choices.length)];
-let pair = [first, second];
+const storageKey = "class-surveys-order";
+let order = surveys.map((_, index) => index);
 
+// Shuffle the six study indices.
+for (let i = order.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [order[i], order[j]] = [order[j], order[i]];
+}
+
+// Keep the same order when someone returns in the same browser.
 try {
-  const savedPair = localStorage.getItem(storageKey);
-  if (savedPair) {
-    pair = JSON.parse(savedPair);
+  const savedOrder = localStorage.getItem(storageKey);
+  if (savedOrder) {
+    order = JSON.parse(savedOrder);
   } else {
-    localStorage.setItem(storageKey, JSON.stringify(pair));
+    localStorage.setItem(storageKey, JSON.stringify(order));
   }
 } catch {
-  // The page still works if browser storage is unavailable.
+  // Use the shuffled order for this visit if storage is unavailable.
 }
 
 const list = document.querySelector("#survey-links");
-for (const index of pair) {
+for (const index of order) {
   const item = document.createElement("li");
   const link = document.createElement("a");
   link.href = surveys[index];
@@ -46,5 +50,3 @@ for (const index of pair) {
   item.append(link);
   list.append(item);
 }
-</script>
-</html>
