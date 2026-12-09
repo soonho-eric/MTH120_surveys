@@ -44,9 +44,11 @@ for (const index of order) {
   const item = document.createElement("li");
   const link = document.createElement("a");
   link.href = surveys[index];
-  link.textContent = `Study ${index + 1}`;
+  link.textContent = `Link to Survey`;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
   item.append(link);
   list.append(item);
 }
+</script>
+</html>
