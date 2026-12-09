@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistics Class Surveys</title>
+
+<h1>Statistics Class Surveys</h1>
+<p>Each survey takes about two minutes. If you only have time for one,
+   please start with the first. Each survey opens in a new tab.</p>
+<ol id="survey-links"></ol>
+
+<script>
+const surveys = [
+  "PASTE_STUDY_1_LINK",
+  "PASTE_STUDY_2_LINK",
+  "PASTE_STUDY_3_LINK",
+  "PASTE_STUDY_4_LINK",
+  "PASTE_STUDY_5_LINK",
+  "PASTE_STUDY_6_LINK"
+];
+
+const storageKey = "class-surveys-pair";
+const choices = surveys.map((_, index) => index);
+const [first] = choices.splice(Math.floor(Math.random() * choices.length), 1);
+const second = choices[Math.floor(Math.random() * choices.length)];
+let pair = [first, second];
+
+try {
+  const savedPair = localStorage.getItem(storageKey);
+  if (savedPair) {
+    pair = JSON.parse(savedPair);
+  } else {
+    localStorage.setItem(storageKey, JSON.stringify(pair));
+  }
+} catch {
+  // The page still works if browser storage is unavailable.
+}
+
+const list = document.querySelector("#survey-links");
+for (const index of pair) {
+  const item = document.createElement("li");
+  const link = document.createElement("a");
+  link.href = surveys[index];
+  link.textContent = `Study ${index + 1}`;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  item.append(link);
+  list.append(item);
+}
+</script>
+</html>
